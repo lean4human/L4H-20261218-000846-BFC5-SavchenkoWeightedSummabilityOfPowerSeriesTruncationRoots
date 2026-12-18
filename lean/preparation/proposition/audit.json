@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint mass one is allowed, as are positive masses below one. Zero mass, negative coefficients and eventually zero positive support are excluded by the source hypotheses. Initial and intervening zeros are allowed.",
+      "clause": "coefficients-and-mass",
+      "conclusion": "This clause gives the full coefficient domain for the equivalence and leaves the mass equality to the right-hand side.",
+      "definitions": "The source coefficients start at one. Their unique extension satisfying f 0 = 0 agrees with the source total, which is written as the shifted tsum in the target.",
+      "dependencies": "Section 3 lines 258–282 and 336–338 supply the conventions. Mathlib Summable ensures that the shifted tsum denotes the convergent coefficient sum. Upstream.lean lines 502–503 shows that adding the zero constant term leaves this sum unchanged.",
+      "hypotheses": "The target assumes coefficient nonnegativity, f 0 = 0, summability, total mass at most one and unbounded positive support. For natural indices, unbounded positive support is equivalent to infinitely many strictly positive coefficients.",
+      "nonvacuity": "Geometric positive coefficients on an infinite arithmetic progression satisfy these premises. Scaling them by one half produces strictly subunit mass.",
+      "quantifiers": "The outer binder ranges over every function from ℕ to ℝ. Nonnegativity is pointwise, and unbounded positive support asks for a strictly larger positive index above every natural bound.",
+      "scope_and_credit": "These conventions are Savchenko's. The frozen coefficient hypotheses agree with the saved Chinese assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum can be one or any later index. At n = m the polynomial is f m times the variable raised to m. For n below m the polynomial is zero.",
+      "clause": "first-positive-index",
+      "conclusion": "Exactly one m satisfies the hypotheses for each admissible coefficient sequence.",
+      "definitions": "The three conditions characterize the minimum positive-coefficient index. The θ binder introduces the real displacement function for the next clause.",
+      "dependencies": "The paper calls the first positive index n₀ in the paragraph following the conjecture. Upstream.lean lines 143–165 defines firstPositive and derives the same conditions.",
+      "hypotheses": "There is at least one positive coefficient by unbounded support. Nonnegativity and f 0 = 0 imply that the minimum positive index is at least one and that all preceding coefficients vanish.",
+      "nonvacuity": "The minimum exists by the well-ordering of the naturals. Choosing zero initial terms and a geometric tail realizes any positive m.",
+      "quantifiers": "The target ranges over m in ℕ with m positive, f m strictly positive, and f k zero for every k below m.",
+      "scope_and_credit": "The target's m names the first index where Savchenko's root is defined. Both languages identify it as the first positive coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required section is n = m and its root is the positive mth root of the reciprocal of f m. A section can have the same polynomial as its predecessor when the new coefficient vanishes. The target imposes no condition on θ below m and the conclusion never reads those entries.",
+      "clause": "section-roots",
+      "conclusion": "The polynomial is continuous and strictly increasing for nonnegative inputs, and grows without bound because of the degree-m term. It therefore reaches one exactly once at an input greater than one. The target equation and positivity characterize its displacement uniquely.",
+      "definitions": "Finset.range (n + 1) enumerates zero through n. With f 0 = 0, its sum is the paper's polynomial at 1 + θ n.",
+      "dependencies": "Section 3 sets the normalized equation. Upstream.lean lines 49–57 proves the strict value bound at one, and lines 167–218 proves existence and uniqueness. Lines 221–232 choose the corresponding root.",
+      "hypotheses": "The coefficients are nonnegative and the section contains the positive degree-m term. A strictly positive coefficient beyond n forces the section's value at one below one even when total mass is one.",
+      "nonvacuity": "Every admissible coefficient sequence supplies a root at every required n. An arbitrary extension of the displacement function below m gives an admissible total function.",
+      "quantifiers": "For every natural n at or above m, the target requires θ n to be positive and satisfy that section's equation.",
+      "scope_and_credit": "Both languages state the unique positive root and its strictly positive displacement. Lean uses the root predicate whose uniqueness follows from the coefficient hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At α = 0 the root terms are unweighted and the moment is the first moment. The interval strictly between zero and one is fully included. At α = 1 the moment is the second moment.",
+      "clause": "exponent-range",
+      "conclusion": "The same two-way characterization applies at each allowed exponent.",
+      "definitions": "With a real exponent, both weights use real powers of positive natural indices cast to ℝ.",
+      "dependencies": "The original exponent range appears at source.txt lines 708–709 and the target binder at Target.lean line 17. Upstream.lean line 489 uses the same real range.",
+      "hypotheses": "Nonnegativity is the sole restriction on α.",
+      "nonvacuity": "Zero, one half and one all satisfy the hypothesis, and none affects the existence of the coefficients or roots.",
+      "quantifiers": "For every real α with 0 ≤ α, after the coefficient and root premises.",
+      "scope_and_credit": "Savchenko states the whole nonnegative range. The paper's Corollary 3 starts at one, and the prior Lean theorem includes the remaining exponents. The saved Chinese statement preserves the same full range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the mass is less than one, the section deficit is bounded below by the positive mass gap and is at most n times the root displacement, so even the unweighted root series diverges. At unit mass, an infinite coefficient moment makes the right side false. At α = 0 both shifts still start at strictly positive indices.",
+      "clause": "weighted-equivalence",
+      "conclusion": "The left-hand series is summable if and only if the mass equals one and the series of coefficients weighted with exponent α + 1 is summable. For nonnegative real terms, Summable is equivalent to finiteness of their series.",
+      "definitions": "The left shift j + m starts the root series at m. The right shift k + 1 starts both the coefficient moment and coefficient total at one. The shifts also occur in the weights, so the bases are the original series indices.",
+      "dependencies": "The source is Section 4, Conjecture 1. The pinned upstream proof uses a bound on partial sums of the section deficits and a nonnegative tail-sum interchange. Its final theorem, lines 487–513, handles both implications and the same shifts.",
+      "hypotheses": "Both series have nonnegative terms. Unit mass and finiteness of the coefficient moment are asserted on the right side together.",
+      "nonvacuity": "A normalized geometric tail gives finite moments and a summable weighted root series for every allowed exponent. Scaling the coefficients down keeps the moment finite but makes the mass conjunct false, so this conjunct has independent force.",
+      "quantifiers": "For each admissible coefficient sequence and its roots and each allowed exponent, the equivalence compares the two convergent-series conditions. The series indices are independently enumerated by naturals.",
+      "scope_and_credit": "The frozen English and saved Chinese formulas state the exact equivalence. Corollary 1 proves sufficiency through the full exponent range and Corollary 3 proves necessity from one upward. The cited Trureturing theorem supplies the full prior solution. Trureturing preregistration issue 44801 records the respective roles in proposing the proof and implementing it in Lean, supporting the project-level attribution in the saved references.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "78175218153afa0de7253a7603b5658a5b0e460618fa6e320a5ab3d8bba2fc05",
+  "repository": "lean4human/L4H-20261218-000846-BFC5-SavchenkoWeightedSummabilityOfPowerSeriesTruncationRoots",
+  "reviewer_operation": "site-review-iqdAraVeS281_R2rPtYh1Gfdp5HJcZwCm9JVTu-BT7A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 1 on page 11 is the bidirectional statement in source.txt lines 708–709 with the conventions from Section 3, page 5, and the first-index convention made explicit in the later discussion on page 11. The frozen English statement and the saved Chinese title, assumptions, statement and citation give matching mathematical content, including the unbounded set of positive indices, total-mass bound, root equation, exponent range and both directions. Corollary 1 on page 9 proves sufficiency after replacing its exponent by one more than the conjecture's exponent. Corollary 3 on page 11 proves necessity for exponents at least one. The pinned Trureturing source contains a proof of conjecture_one at lines 487–513 for every nonnegative real exponent. It uses uniquely determined section roots and matches the target by the zero coefficient at index zero and by the displayed index shifts. The independent source check covers the complete numbered statement without assuming unit mass or finite moments in advance.",
+  "source_digest": "a87e558cdcf42a478579e14579e7ed8787e2863b38a339c8971f55612a567a6e",
+  "target_id": "proposition"
+}
