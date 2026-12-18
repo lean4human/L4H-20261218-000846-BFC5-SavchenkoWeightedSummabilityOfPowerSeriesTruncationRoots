@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4d31fb142ee758b71b94a5ae143921ebf54cfe770bb51c21a8be4d270feb0112",
-      "source": {
-        "revision": "9ebc2260f8e5fdf279c9f622023d140c98c63901",
-        "path": "README.md",
-        "sha256": "a87e558cdcf42a478579e14579e7ed8787e2863b38a339c8971f55612a567a6e",
-        "authors": [
-          "S. V. Savchenko"
-        ],
-        "locator": "Version 1, page 11, Section 4, Conjecture 1. Section 3, page 5, sets the coefficient and root conventions.",
-        "prior_credit": "S. V. Savchenko posed the conjecture. Corollary 1 of the paper proves sufficiency for every nonnegative exponent after shifting its exponent by one. Corollary 3 proves necessity for exponents at least one. Trureturing’s Lean theorem conjecture_one proves both directions for every nonnegative real exponent."
-      },
       "reading": {
         "en": {
           "statement": "Show that for every real exponent $\\alpha\\ge 0$, the following equivalence holds.\n\n$$\n\\sum_{n=m}^{\\infty} n^\\alpha\\theta_n<\\infty\n\\quad\\Longleftrightarrow\\quad\nf=1\\ \\text{and}\\ \\sum_{k=1}^{\\infty} k^{\\alpha+1}f_k<\\infty.\n$$",
@@ -35,7 +23,43 @@
           "title": "萨夫琴科关于幂级数截断根加权可求和性的猜想 1",
           "value": "这一等价关系只需考察系数之和及相应阶数的矩，就能判断截断根的加权偏移量是否可求和。完整的指数范围包括不加权的情形，也包括指数严格介于零和一之间的情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The unweighted endpoint α = 0 gives the plain root series and the first coefficient moment. Every real exponent between zero and one is included, as are one and larger exponents. At unit mass every finite section still has value strictly below one at one, because a later coefficient is positive. At mass strictly below one the root series diverges for every allowed exponent. Initial zeros and gaps are permitted, n = m is included, and sections before m have no prescribed displacement.",
+        "correspondence": {
+          "conclusion": "The root series weighted by n to the exponent α, starting at m, is summable exactly when the total mass is one and the coefficient series weighted by k to the exponent α plus one, starting at one, is summable.",
+          "correspondence": "The finite sum over range (n + 1) includes index n and contributes zero at index zero. The substitutions n = j + m and k = j + 1 enumerate the two one-sided series from their respective first terms. Real exponents occur in the weights and natural exponents in the section polynomial. Target.lean states both directions with ↔ and keeps the unit-mass condition as a conjunct. Upstream.lean specializes m and θ to canonical choices. Every admissible m equals firstPositive, and every admissible θ agrees with theta on the indices visited by the root series.",
+          "definitions": "Extend the positive-index coefficients to ℕ by a zero constant coefficient. The paper's total f is tsum (fun k => f (k + 1)) in Lean. The first positive index is m. For each n at or above m, θ n is the positive displacement of the unique positive root of the section polynomial at level one.",
+          "hypotheses": "All coefficients are nonnegative and summable, the total mass is at most one, and there are infinitely many positive coefficients. The first positive index and root equations specify quantities determined by the coefficients. The exponent is any nonnegative real.",
+          "reviewer": "site-review-iqdAraVeS281_R2rPtYh1Gfdp5HJcZwCm9JVTu-BT7A",
+          "scope": "The entire numbered Conjecture 1 is included. The necessary direction for exponents below one and the unweighted endpoint are included alongside the results already covered by the paper. The adjacent question about an asymptotic limit and the subsequent suggested counterexample criterion are separate from the numbered equivalence. Both stored languages convey the same assumptions, formula and source locator.",
+          "source_statement": "S. V. Savchenko, arXiv:2612.17583v1, page 11, Section 4, Conjecture 1, source.txt lines 706–709. Section 3, page 5, lines 258–282 sets the index, nonnegativity, infinite support and normalized root conventions. Section 4, lines 712–730 uses the first positive index in the discussion of a possible disproof."
+        },
+        "dependencies": "The target imports Mathlib.Analysis.SpecialFunctions.Pow.Real and Mathlib.Topology.Algebra.InfiniteSum.Real. Its statement has no dependency on Trureturing's theorem. Existence and uniqueness of the first index and each section root follow from the coefficient hypotheses. The pinned upstream proof supplies the corresponding choices, reindexing and both directions. The review compares the texts and the frozen files.",
+        "domains": "The coefficient and root displacement functions take real values and are indexed by naturals. The source uses positive coefficient indices and only defines section roots starting at the first positive coefficient. The exponent ranges over the nonnegative reals, and weights use strictly positive integer bases viewed as reals.",
+        "evidence": {
+          "audit_sha256": "7dcf5aa58812eac92d877cd55f87406b9fcc015bf2a63bd9924890083ad22119",
+          "owner_pull_request": 1,
+          "proposal_sha256": "78175218153afa0de7253a7603b5658a5b0e460618fa6e320a5ab3d8bba2fc05"
+        },
+        "nonvacuity": "For any positive m, assign f at m + 2j the value 2 to the power −(j + 1) for j starting at zero, and assign zero elsewhere. This gives unit mass, gaps, roots at every required index and finite moments of every allowed order. Halving those coefficients gives an admissible subunit-mass case with finite moments and a divergent root series. The unit-mass sequence f_k = 1/(k(k + 1)) also lies in scope and has an infinite first moment.",
+        "preparer": "site-publication-9ebc2260f8e5fdf279c9f622023d140c98c63901",
+        "reviewer": "site-review-iqdAraVeS281_R2rPtYh1Gfdp5HJcZwCm9JVTu-BT7A",
+        "source_sha256": "a87e558cdcf42a478579e14579e7ed8787e2863b38a339c8971f55612a567a6e",
+        "target_digest": "4d31fb142ee758b71b94a5ae143921ebf54cfe770bb51c21a8be4d270feb0112"
+      },
+      "source": {
+        "authors": [
+          "S. V. Savchenko"
+        ],
+        "locator": "Version 1, page 11, Section 4, Conjecture 1. Section 3, page 5, sets the coefficient and root conventions.",
+        "path": "README.md",
+        "prior_credit": "S. V. Savchenko posed the conjecture. Corollary 1 of the paper proves sufficiency for every nonnegative exponent after shifting its exponent by one. Corollary 3 proves necessity for exponents at least one. Trureturing’s Lean theorem conjecture_one proves both directions for every nonnegative real exponent.",
+        "revision": "9ebc2260f8e5fdf279c9f622023d140c98c63901",
+        "sha256": "a87e558cdcf42a478579e14579e7ed8787e2863b38a339c8971f55612a567a6e"
+      },
+      "state": "ready",
+      "target_digest": "4d31fb142ee758b71b94a5ae143921ebf54cfe770bb51c21a8be4d270feb0112"
     }
   }
 }
