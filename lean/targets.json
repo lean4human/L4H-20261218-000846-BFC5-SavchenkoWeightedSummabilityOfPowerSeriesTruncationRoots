@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-000846-BFC5-SavchenkoWeightedSummabilityOfPowerSeriesTruncationRoots",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4d31fb142ee758b71b94a5ae143921ebf54cfe770bb51c21a8be4d270feb0112",
+      "source": {
+        "revision": "9ebc2260f8e5fdf279c9f622023d140c98c63901",
+        "path": "README.md",
+        "sha256": "a87e558cdcf42a478579e14579e7ed8787e2863b38a339c8971f55612a567a6e",
+        "authors": [
+          "S. V. Savchenko"
+        ],
+        "locator": "Version 1, page 11, Section 4, Conjecture 1. Section 3, page 5, sets the coefficient and root conventions.",
+        "prior_credit": "S. V. Savchenko posed the conjecture. Corollary 1 of the paper proves sufficiency for every nonnegative exponent after shifting its exponent by one. Corollary 3 proves necessity for exponents at least one. Trureturing’s Lean theorem conjecture_one proves both directions for every nonnegative real exponent."
+      },
+      "reading": {
+        "en": {
+          "statement": "Show that for every real exponent $\\alpha\\ge 0$, the following equivalence holds.\n\n$$\n\\sum_{n=m}^{\\infty} n^\\alpha\\theta_n<\\infty\n\\quad\\Longleftrightarrow\\quad\nf=1\\ \\text{and}\\ \\sum_{k=1}^{\\infty} k^{\\alpha+1}f_k<\\infty.\n$$",
+          "title": "Savchenko’s Conjecture 1 on weighted summability of power series truncation roots",
+          "value": "The equivalence decides summability of the weighted root displacements from the total mass and a moment of the coefficients. The complete exponent range includes the unweighted series and all weights with exponents strictly between zero and one."
+        },
+        "zh": {
+          "statement": "证明对每个非负实指数 $\\alpha$，下列等价关系成立。\n\n$$\n\\sum_{n=m}^{\\infty} n^\\alpha\\theta_n<\\infty\n\\quad\\Longleftrightarrow\\quad\nf=1\\ \\text{且}\\ \\sum_{k=1}^{\\infty} k^{\\alpha+1}f_k<\\infty.\n$$",
+          "title": "萨夫琴科关于幂级数截断根加权可求和性的猜想 1",
+          "value": "这一等价关系只需考察系数之和及相应阶数的矩，就能判断截断根的加权偏移量是否可求和。完整的指数范围包括不加权的情形，也包括指数严格介于零和一之间的情形。"
+        }
+      }
+    }
+  }
 }
